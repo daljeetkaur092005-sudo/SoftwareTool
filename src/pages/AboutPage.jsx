@@ -1,33 +1,45 @@
 
-import React, { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
+
 import {
-  ShieldCheck,
-  LockKeyhole,
-  Target,
-  Eye,
-  Fingerprint,
-  Network,
-  Code2,
+  ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Globe,
+  ShieldCheck,
+  BrainCircuit,
+  Network,
+  LockKeyhole,
   Cpu,
-  Zap,
-  Terminal,
-  ScanLine,
+  Eye,
+  Target,
+  Lightbulb,
+  Globe,
+  ScanSearch,
+  Activity,
+  Fingerprint,
+  Database,
+  Code2,
   Sparkles,
+  CheckCircle2,
 } from "lucide-react";
 
-const theme = {
-  bg: "#141015",
-  surface: "#201820",
-  card: "#261D25",
-  burgundy: "#7E344D",
-  gold: "#D6B36A",
-  goldLight: "#F0D99F",
-  ivory: "#F4EBDD",
-  muted: "#A99BA2",
+const images = {
+  hero: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=85",
+
+  mission:
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85",
+
+  vision:
+    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
+
+  approach:
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85",
+
+  technology:
+    "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
+
+  security:
+    "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=85",
 };
 
 const fadeUp = {
@@ -39,628 +51,565 @@ const fadeUp = {
   },
 };
 
-function Reveal({ children, className = "" }) {
-  const reducedMotion = useReducedMotion();
+const SectionHeading = ({ eyebrow, title, description }) => (
+  <motion.div
+    variants={fadeUp}
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, amount: 0.2 }}
+    className="mx-auto mb-14 max-w-3xl text-center"
+  >
+    <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-[#56CEFF]">
+      {eyebrow}
+    </p>
 
+    <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+      {title}
+    </h2>
+
+    <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+      {description}
+    </p>
+  </motion.div>
+);
+
+const AboutHero = () => {
   return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      className={className}
-      transition={reducedMotion ? { duration: 0 } : undefined}
-    >
-      {children}
-    </motion.div>
-  );
-}
+    <section className="relative isolate overflow-hidden bg-[#031225] pt-32 pb-20 sm:pt-36 lg:pt-40 lg:pb-28">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute -left-40 top-10 h-96 w-96 rounded-full bg-[#0878B5]/20 blur-[130px]" />
+        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#16B9E8]/10 blur-[130px]" />
 
-// Interactive canvas background
-function ParticleBackground() {
-  const canvasRef = useRef(null);
+        <div
+          className="absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(86,206,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(86,206,255,0.25) 1px, transparent 1px)",
+            backgroundSize: "55px 55px",
+          }}
+        />
+      </div>
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let animationFrame;
-
-    const mouse = { x: -1000, y: -1000 };
-    let particles = [];
-
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const count = Math.min(
-        85,
-        Math.floor((width * height) / 14000)
-      );
-
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        baseX: Math.random() * width,
-        baseY: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-      }));
-    };
-
-    const handleMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-
-    const handleMouseLeave = () => {
-      mouse.x = -1000;
-      mouse.y = -1000;
-    };
-
-    const animate = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      particles.forEach((p) => {
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < 180 && distance > 0) {
-          const force = (180 - distance) / 180;
-          p.x += (dx / distance) * force * 2.5;
-          p.y += (dy / distance) * force * 2.5;
-        }
-
-        p.x += p.vx + (p.baseX - p.x) * 0.001;
-        p.y += p.vy + (p.baseY - p.y) * 0.001;
-
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-      });
-
-      particles.forEach((p, i) => {
-        particles.slice(i + 1).forEach((other) => {
-          const dx = p.x - other.x;
-          const dy = p.y - other.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 145) {
-            const opacity = (1 - distance / 145) * 0.22;
-
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(other.x, other.y);
-            ctx.strokeStyle = `rgba(214,179,106,${opacity})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        });
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(240,217,159,0.65)";
-        ctx.fill();
-      });
-
-      animationFrame = requestAnimationFrame(animate);
-    };
-
-    resize();
-    animate();
-
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseleave", handleMouseLeave);
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseleave", handleMouseLeave);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none opacity-60"
-    />
-  );
-}
-
-const values = [
-  {
-    icon: ShieldCheck,
-    title: "Security First",
-    description:
-      "We prioritize security in every layer, helping create safer and more resilient digital environments.",
-  },
-  {
-    icon: Eye,
-    title: "Transparency",
-    description:
-      "Clear communication, responsible practices and honest security insights guide our approach.",
-  },
-  {
-    icon: Zap,
-    title: "Continuous Learning",
-    description:
-      "Technology evolves constantly. We believe in learning, adapting and improving every day.",
-  },
-  {
-    icon: Fingerprint,
-    title: "Responsible Innovation",
-    description:
-      "We encourage ethical exploration and responsible use of cybersecurity knowledge.",
-  },
-];
-
-const capabilities = [
-  {
-    number: "01",
-    icon: Network,
-    title: "Network Security",
-    description:
-      "Understand network architecture, identify weaknesses and improve the security of connected systems.",
-  },
-  {
-    number: "02",
-    icon: Code2,
-    title: "Application Security",
-    description:
-      "Explore secure coding practices and learn how to build applications with security in mind.",
-  },
-  {
-    number: "03",
-    icon: ScanLine,
-    title: "Security Awareness",
-    description:
-      "Develop awareness of digital threats, common vulnerabilities and practical security principles.",
-  },
-  {
-    number: "04",
-    icon: Cpu,
-    title: "Modern Technology",
-    description:
-      "Explore emerging technologies, automation and modern approaches to digital protection.",
-  },
-];
-
-function SectionLabel({ children }) {
-  return (
-    <div className="flex items-center gap-3 mb-5">
-      <span className="w-8 h-px bg-[#D6B36A]" />
-      <span className="text-[#D6B36A] text-xs tracking-[0.3em] uppercase font-semibold">
-        {children}
-      </span>
-    </div>
-  );
-}
-
-function AboutHero() {
-  return (
-    <section className="relative min-h-[660px] flex items-center px-6 lg:px-20 pt-32 pb-24 overflow-hidden">
-      <div className="absolute top-20 right-[-100px] w-[420px] h-[420px] rounded-full bg-[#7E344D]/10 blur-[120px]" />
-
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-          <SectionLabel>ABOUT NOIR SECURITY LAB</SectionLabel>
+      <div className="mx-auto grid max-w-[1380px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:px-14">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: {
+              transition: { staggerChildren: 0.15 },
+            },
+          }}
+        >
+          <motion.div variants={fadeUp}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#56CEFF]/30 bg-[#0B2A46]/60 px-4 py-2 text-xs font-semibold tracking-wider text-[#72D9FF]">
+              <Sparkles size={14} />
+              ABOUT NOIR SECURITY LAB
+            </span>
+          </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] text-[#F4EBDD]"
+            variants={fadeUp}
+            className="mt-7 text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-[62px]"
           >
-            Defending
-            <br />
-            The <span className="text-[#D6B36A]">Digital</span>
-            <br />
-            Frontier.
+            Building a
+            <span className="block text-[#56CEFF]">
+              Smarter Digital
+            </span>
+            Future.
           </motion.h1>
 
-          <p className="text-[#A99BA2] leading-8 text-base lg:text-lg max-w-xl mt-7">
-            We explore the world of cybersecurity, technology and
-            digital protection with one clear purpose — making
-            security knowledge more accessible and understandable.
-          </p>
+          <motion.p
+            variants={fadeUp}
+            className="mt-7 max-w-xl text-base leading-8 text-slate-400 sm:text-lg"
+          >
+            We explore the possibilities of artificial intelligence and
+            cybersecurity to create a more intelligent, secure, and connected
+            digital world.
+          </motion.p>
 
-          <div className="flex flex-wrap gap-4 mt-9">
+          <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
             <a
               href="#our-mission"
-              className="inline-flex items-center gap-3 bg-[#D6B36A] text-[#141015] px-7 py-4 rounded-sm font-semibold hover:bg-[#F0D99F] transition"
+              className="inline-flex items-center gap-3 rounded-xl bg-[#56CEFF] px-6 py-3.5 text-sm font-bold text-[#031225] transition hover:bg-white"
             >
-              Explore Our Mission
+              Discover Our Story
               <ArrowUpRight size={18} />
             </a>
 
             <a
               href="#our-approach"
-              className="inline-flex items-center gap-3 border border-[#5A4851] text-[#F4EBDD] px-7 py-4 rounded-sm hover:border-[#D6B36A] transition"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-[#56CEFF] hover:text-[#56CEFF]"
             >
               Our Approach
-              <ArrowUpRight size={18} />
+              <ArrowRight size={17} />
             </a>
-          </div>
-        </div>
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            className="mt-12 flex flex-wrap gap-x-8 gap-y-5 border-t border-white/10 pt-7"
+          >
+            {[
+              { icon: BrainCircuit, label: "AI Innovation" },
+              { icon: ShieldCheck, label: "Digital Security" },
+              { icon: Network, label: "Smart Technology" },
+            ].map((item) => (
+              <div key={item.label} className="flex items-center gap-2.5">
+                <item.icon size={18} className="text-[#56CEFF]" />
+                <span className="text-xs font-medium text-slate-300">
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, rotate: 4 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1 }}
-          className="relative max-w-lg mx-auto w-full"
+          initial={{ opacity: 0, scale: 0.94, x: 30 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          transition={{ duration: 0.9 }}
+          className="relative"
         >
-          <div className="absolute inset-5 border border-[#D6B36A]/20 rotate-6 rounded-2xl" />
+          <div className="absolute -inset-4 rounded-[32px] bg-[#168FC5]/10 blur-2xl" />
 
-          <div className="relative bg-gradient-to-br from-[#35232F] to-[#19141B] border border-[#6A4A54] p-8 sm:p-12 rounded-2xl overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#7E344D]/20 blur-3xl rounded-full" />
+          <div className="relative overflow-hidden rounded-[28px] border border-[#56CEFF]/20 bg-[#0B2A46] p-2 shadow-2xl shadow-black/40">
+            <img
+              src={images.hero}
+              alt="Digital world and connected technology"
+              className="h-[350px] w-full rounded-[22px] object-cover sm:h-[460px]"
+            />
 
-            <div className="relative flex justify-between items-center">
-              <span className="text-xs text-[#D6B36A] tracking-[0.25em]">
-                SYSTEM STATUS
-              </span>
-              <span className="flex items-center gap-2 text-xs text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                ACTIVE
-              </span>
-            </div>
+            <div className="absolute inset-2 rounded-[22px] bg-gradient-to-t from-[#031225]/90 via-transparent to-transparent" />
 
-            <div className="relative py-16 flex justify-center">
-              <div className="absolute w-64 h-64 border border-[#D6B36A]/10 rounded-full animate-[spin_25s_linear_infinite]" />
-              <div className="absolute w-48 h-48 border border-dashed border-[#D6B36A]/30 rounded-full animate-[spin_18s_linear_infinite_reverse]" />
-
-              <div className="w-36 h-36 rounded-full bg-[#7E344D]/20 border border-[#D6B36A]/50 flex items-center justify-center shadow-[0_0_70px_rgba(214,179,106,0.12)]">
-                <ShieldCheck size={75} strokeWidth={1.2} className="text-[#D6B36A]" />
-              </div>
-            </div>
-
-            <div className="relative grid grid-cols-2 gap-4">
-              <div className="bg-black/20 p-4 rounded-lg border border-white/5">
-                <div className="text-xs text-[#A99BA2] mb-2">CORE SYSTEM</div>
-                <div className="text-[#F4EBDD] font-semibold flex items-center gap-2">
-                  <LockKeyhole size={15} className="text-[#D6B36A]" />
-                  Protected
+            <div className="absolute bottom-7 left-7 right-7">
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#56CEFF]">
+                    Our Perspective
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold text-white">
+                    Intelligence meets security.
+                  </h3>
                 </div>
-              </div>
-              <div className="bg-black/20 p-4 rounded-lg border border-white/5">
-                <div className="text-xs text-[#A99BA2] mb-2">NETWORK</div>
-                <div className="text-[#F4EBDD] font-semibold flex items-center gap-2">
-                  <Globe size={15} className="text-[#D6B36A]" />
-                  Connected
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#56CEFF]/40 bg-[#0B2A46]/80 text-[#56CEFF]">
+                  <BrainCircuit size={25} />
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="relative mt-5 border-t border-white/10 pt-4 flex justify-between text-[10px] tracking-widest text-[#A99BA2]">
-              <span>NOIR SECURITY LAB</span>
-              <span>SECURE BY DESIGN</span>
+          <div className="absolute -right-4 top-10 hidden items-center gap-3 rounded-xl border border-[#56CEFF]/20 bg-[#0B2A46]/95 px-4 py-3 shadow-xl sm:flex">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#56CEFF]/15 text-[#56CEFF]">
+              <ShieldCheck size={20} />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-white">Security First</p>
+              <p className="mt-1 text-[10px] text-slate-400">
+                Built around trust
+              </p>
             </div>
           </div>
         </motion.div>
       </div>
     </section>
   );
-}
+};
 
-function MissionVision() {
+const MissionVision = () => {
+  const items = [
+    {
+      title: "Our Mission",
+      description:
+        "To make advanced technology easier to understand and explore. We aim to encourage responsible innovation through AI awareness, cybersecurity knowledge, and practical digital learning.",
+      image: images.mission,
+      icon: Target,
+      label: "WHAT DRIVES US",
+    },
+    {
+      title: "Our Vision",
+      description:
+        "A future where intelligent systems and secure digital experiences work together. We envision a technology landscape built on innovation, awareness, and responsible use.",
+      image: images.vision,
+      icon: Eye,
+      label: "WHERE WE ARE GOING",
+    },
+  ];
+
   return (
-    <section id="our-mission" className="relative z-10 px-6 lg:px-20 py-24">
-      <div className="max-w-7xl mx-auto">
-        <Reveal className="text-center max-w-3xl mx-auto mb-16">
-          <SectionLabel>WHY WE EXIST</SectionLabel>
-          <h2 className="text-4xl sm:text-5xl text-[#F4EBDD] font-semibold">
-            Our Purpose. Our <span className="text-[#D6B36A]">Direction.</span>
-          </h2>
-          <p className="text-[#A99BA2] mt-5 leading-8">
-            Building a stronger understanding of cybersecurity through
-            knowledge, awareness and responsible innovation.
-          </p>
-        </Reveal>
+    <section
+      id="our-mission"
+      className="bg-[#061A30] px-5 py-24 sm:px-8 lg:px-14"
+    >
+      <div className="mx-auto max-w-[1250px]">
+        <SectionHeading
+          eyebrow="Our Purpose"
+          title="Driven by Innovation. Guided by Responsibility."
+          description="Our purpose is rooted in making technology more understandable, accessible, and responsible."
+        />
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <Reveal>
-            <div className="h-full bg-[#201820] border border-[#49343F] hover:border-[#D6B36A]/50 p-9 sm:p-12 rounded-xl transition duration-500 group">
-              <div className="w-14 h-14 rounded-xl bg-[#7E344D]/20 flex items-center justify-center text-[#D6B36A] mb-8">
-                <Target size={28} />
-              </div>
-              <span className="text-xs tracking-[0.3em] text-[#D6B36A]">01 / OUR MISSION</span>
-              <h3 className="text-3xl text-[#F4EBDD] font-semibold mt-4 mb-5">
-                Make Security Knowledge Accessible.
-              </h3>
-              <p className="text-[#A99BA2] leading-8">
-                Our mission is to make cybersecurity concepts easier
-                to understand, encourage responsible learning and
-                help people develop a stronger digital security mindset.
-              </p>
-            </div>
-          </Reveal>
+        <div className="grid gap-7 lg:grid-cols-2">
+          {items.map((item, index) => (
+            <motion.div
+              key={item.title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="group overflow-hidden rounded-[24px] border border-white/[0.08] bg-[#0B2A46]/65 transition duration-500 hover:-translate-y-2 hover:border-[#56CEFF]/40"
+            >
+              <div className="relative h-64 overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
 
-          <Reveal>
-            <div className="h-full bg-gradient-to-br from-[#35232F] to-[#201820] border border-[#49343F] hover:border-[#D6B36A]/50 p-9 sm:p-12 rounded-xl transition duration-500">
-              <div className="w-14 h-14 rounded-xl bg-[#D6B36A]/10 flex items-center justify-center text-[#D6B36A] mb-8">
-                <Eye size={28} />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#061A30] via-[#061A30]/10 to-transparent" />
+
+                <span className="absolute bottom-5 left-6 rounded-full border border-[#56CEFF]/30 bg-[#031225]/70 px-4 py-2 text-[10px] font-bold tracking-[0.2em] text-[#72D9FF] backdrop-blur-md">
+                  {item.label}
+                </span>
               </div>
-              <span className="text-xs tracking-[0.3em] text-[#D6B36A]">02 / OUR VISION</span>
-              <h3 className="text-3xl text-[#F4EBDD] font-semibold mt-4 mb-5">
-                A More Secure Digital World.
-              </h3>
-              <p className="text-[#A99BA2] leading-8">
-                We envision a digital environment where security
-                awareness is part of everyday technology and
-                individuals understand the importance of protecting
-                their digital presence.
-              </p>
-            </div>
-          </Reveal>
+
+              <div className="p-7 sm:p-9">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#56CEFF]/20 bg-[#56CEFF]/10 text-[#56CEFF]">
+                  <item.icon size={23} />
+                </div>
+
+                <h3 className="text-2xl font-bold text-white">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 text-sm leading-7 text-slate-400">
+                  {item.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
   );
-}
+};
 
-function ValuesSection() {
+const ValuesSection = () => {
+  const values = [
+    {
+      icon: Lightbulb,
+      title: "Innovation",
+      description:
+        "Exploring emerging technologies and new ways to solve digital challenges.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Responsibility",
+      description:
+        "Promoting ethical technology practices and responsible digital awareness.",
+    },
+    {
+      icon: Eye,
+      title: "Transparency",
+      description:
+        "Making complex technology easier to understand through clear information.",
+    },
+    {
+      icon: Globe,
+      title: "Accessibility",
+      description:
+        "Encouraging wider access to knowledge about AI and digital security.",
+    },
+  ];
+
   return (
-    <section className="relative z-10 px-6 lg:px-20 py-24 bg-[#1B151C]/70">
-      <div className="max-w-7xl mx-auto">
-        <Reveal className="max-w-2xl mb-14">
-          <SectionLabel>WHAT GUIDES US</SectionLabel>
-          <h2 className="text-4xl sm:text-5xl text-[#F4EBDD] font-semibold">
-            Principles Behind <span className="text-[#D6B36A]">Our Work.</span>
-          </h2>
-          <p className="text-[#A99BA2] mt-5 leading-8">
-            Strong digital security starts with the right mindset.
-            These principles shape everything we explore.
-          </p>
-        </Reveal>
+    <section className="bg-[#031225] px-5 py-24 sm:px-8 lg:px-14">
+      <div className="mx-auto max-w-[1250px]">
+        <SectionHeading
+          eyebrow="What We Believe"
+          title="The Principles Behind Everything We Do"
+          description="Our values shape how we explore technology, share knowledge, and think about the digital future."
+        />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {values.map((item, index) => {
-            const Icon = item.icon;
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value, index) => (
+            <motion.div
+              key={value.title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08 }}
+              className="group rounded-2xl border border-white/[0.08] bg-[#0B2A46]/50 p-7 transition duration-300 hover:-translate-y-2 hover:border-[#56CEFF]/40 hover:bg-[#0B2A46]"
+            >
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#56CEFF]/20 bg-[#56CEFF]/10 text-[#56CEFF] transition group-hover:bg-[#56CEFF] group-hover:text-[#031225]">
+                <value.icon size={25} />
+              </div>
 
-            return (
-              <Reveal key={item.title}>
-                <motion.div
-                  whileHover={{ y: -8 }}
-                  className="h-full bg-[#261D25] border border-[#49343F] hover:border-[#D6B36A]/60 rounded-xl p-7 transition-colors duration-300"
-                >
-                  <div className="w-12 h-12 flex items-center justify-center rounded-lg bg-[#7E344D]/20 text-[#D6B36A] mb-7">
-                    <Icon size={24} />
-                  </div>
+              <h3 className="mt-7 text-xl font-bold text-white">
+                {value.title}
+              </h3>
 
-                  <span className="text-xs text-[#D6B36A] tracking-widest">
-                    0{index + 1}
-                  </span>
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+                {value.description}
+              </p>
 
-                  <h3 className="text-xl text-[#F4EBDD] font-semibold mt-3 mb-4">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-sm text-[#A99BA2] leading-7">
-                    {item.description}
-                  </p>
-                </motion.div>
-              </Reveal>
-            );
-          })}
+              <div className="mt-7 h-px w-10 bg-[#56CEFF]/50 transition-all group-hover:w-full" />
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
   );
-}
+};
 
-function ApproachSection() {
+const ApproachSection = () => {
+  const points = [
+    "Explore emerging AI and security technologies.",
+    "Focus on practical knowledge and digital awareness.",
+    "Encourage ethical and responsible technology use.",
+    "Make complex concepts easier to understand.",
+  ];
+
   return (
     <section
       id="our-approach"
-      className="relative z-10 px-6 lg:px-20 py-24"
+      className="relative overflow-hidden bg-[#061A30] px-5 py-24 sm:px-8 lg:px-14"
     >
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-        <Reveal>
-          <SectionLabel>OUR APPROACH</SectionLabel>
-          <h2 className="text-4xl sm:text-5xl text-[#F4EBDD] font-semibold leading-tight">
-            Understanding Security
-            <br />
-            <span className="text-[#D6B36A]">Beyond The Surface.</span>
-          </h2>
+      <div className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#0878B5]/10 blur-[120px]" />
 
-          <p className="text-[#A99BA2] leading-8 mt-7">
-            Cybersecurity is not just about tools or technology.
-            It is about understanding systems, recognizing risks
-            and making informed decisions.
+      <div className="relative mx-auto grid max-w-[1250px] items-center gap-14 lg:grid-cols-2">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="relative"
+        >
+          <div className="overflow-hidden rounded-[25px] border border-[#56CEFF]/20">
+            <img
+              src={images.approach}
+              alt="Modern digital infrastructure and server technology"
+              className="h-[350px] w-full object-cover sm:h-[480px]"
+            />
+          </div>
+
+          <div className="absolute -bottom-7 -right-3 rounded-2xl border border-[#56CEFF]/20 bg-[#0B2A46] p-5 shadow-xl sm:-right-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#56CEFF]/15 text-[#56CEFF]">
+                <Network size={23} />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white">
+                  Connected Thinking
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Technology with purpose
+                </p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#56CEFF]">
+            How We Think
           </p>
 
-          <div className="mt-9 space-y-5">
-            {[
-              "Learn the fundamentals before exploring advanced concepts.",
-              "Understand vulnerabilities through safe, authorized environments.",
-              "Promote ethical practices and responsible technology use.",
-              "Keep learning as the digital landscape evolves.",
-            ].map((text) => (
-              <div key={text} className="flex items-start gap-3">
+          <h2 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            A Thoughtful Approach to a
+            <span className="text-[#56CEFF]"> Digital World.</span>
+          </h2>
+
+          <p className="mt-6 text-sm leading-8 text-slate-400 sm:text-base">
+            Technology evolves every day. Our approach is to stay curious,
+            understand the possibilities, and promote knowledge that helps
+            people navigate an increasingly connected world.
+          </p>
+
+          <div className="mt-8 space-y-5">
+            {points.map((point) => (
+              <div key={point} className="flex items-start gap-3">
                 <CheckCircle2
                   size={20}
-                  className="text-[#D6B36A] shrink-0 mt-1"
+                  className="mt-0.5 shrink-0 text-[#56CEFF]"
                 />
-                <p className="text-[#D5C8CC] text-sm leading-7">{text}</p>
+                <p className="text-sm leading-6 text-slate-300">
+                  {point}
+                </p>
               </div>
             ))}
           </div>
-        </Reveal>
 
-        <Reveal>
-          <div className="relative bg-[#201820] border border-[#49343F] rounded-xl p-7 sm:p-10 overflow-hidden">
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#7E344D]/20 blur-3xl" />
-
-            <div className="relative flex justify-between items-center border-b border-white/10 pb-5">
-              <div className="flex items-center gap-2 text-[#F4EBDD]">
-                <Terminal size={18} className="text-[#D6B36A]" />
-                <span className="text-sm font-semibold">security_approach.sh</span>
-              </div>
-              <span className="text-xs text-[#A99BA2]">LIVE PROCESS</span>
-            </div>
-
-            <div className="relative py-8 font-mono text-sm space-y-5">
-              <p className="text-[#A99BA2]">01 <span className="text-[#D6B36A]">initialize</span>_learning()</p>
-              <p className="text-[#A99BA2]">02 <span className="text-[#D6B36A]">analyze</span>_systems()</p>
-              <p className="text-[#A99BA2]">03 <span className="text-[#D6B36A]">understand</span>_risks()</p>
-              <p className="text-[#A99BA2]">04 <span className="text-[#D6B36A]">practice</span>_responsibly()</p>
-              <p className="text-[#A99BA2]">05 <span className="text-[#D6B36A]">improve</span>_security()</p>
-
-              <div className="border-t border-white/10 pt-5 mt-8">
-                <span className="text-emerald-400">●</span>
-                <span className="text-[#F4EBDD] ml-3">
-                  Process completed successfully
-                </span>
-              </div>
-            </div>
-
-            <div className="relative bg-black/20 rounded-lg p-4 flex items-center gap-3">
-              <Sparkles className="text-[#D6B36A]" size={20} />
-              <span className="text-xs text-[#A99BA2]">
-                Knowledge is the foundation of digital resilience.
-              </span>
-            </div>
-          </div>
-        </Reveal>
+          <a
+            href="#our-capabilities"
+            className="mt-9 inline-flex items-center gap-3 text-sm font-bold text-[#56CEFF] transition hover:gap-5"
+          >
+            Explore Our Capabilities
+            <ArrowRight size={18} />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
-}
+};
 
-function CapabilitiesSection() {
+const CapabilitiesSection = () => {
+  const capabilities = [
+    {
+      icon: BrainCircuit,
+      title: "Artificial Intelligence",
+      description:
+        "Exploring intelligent systems, machine learning concepts, and the evolving possibilities of AI.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Cybersecurity Awareness",
+      description:
+        "Understanding digital risks, security principles, and ways to build safer online experiences.",
+    },
+    {
+      icon: Database,
+      title: "Digital Infrastructure",
+      description:
+        "Learning about the systems, networks, and technologies that power the connected world.",
+    },
+  ];
+
   return (
-    <section className="relative z-10 px-6 lg:px-20 py-24 bg-[#1B151C]/70">
-      <div className="max-w-7xl mx-auto">
-        <Reveal className="text-center max-w-3xl mx-auto mb-16">
-          <SectionLabel>WHAT WE EXPLORE</SectionLabel>
-          <h2 className="text-4xl sm:text-5xl text-[#F4EBDD] font-semibold">
-            Areas Of <span className="text-[#D6B36A]">Focus.</span>
-          </h2>
-          <p className="text-[#A99BA2] mt-5 leading-8">
-            Exploring the technologies and concepts that shape
-            modern cybersecurity.
-          </p>
-        </Reveal>
-
-        <div className="grid md:grid-cols-2 gap-5">
-          {capabilities.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <Reveal key={item.number}>
-                <div className="group flex gap-6 bg-[#261D25] border border-[#49343F] hover:border-[#D6B36A]/50 p-7 sm:p-9 rounded-xl transition duration-500">
-                  <div className="text-3xl font-semibold text-[#D6B36A]/40">
-                    {item.number}
-                  </div>
-
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xl text-[#F4EBDD] font-semibold">
-                        {item.title}
-                      </h3>
-                      <Icon className="text-[#D6B36A]" size={23} />
-                    </div>
-                    <p className="text-[#A99BA2] text-sm leading-7 mt-4">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function AboutCTA() {
-  return (
-    <section className="relative z-10 px-6 lg:px-20 py-24">
-      <Reveal>
-        <div className="max-w-7xl mx-auto relative overflow-hidden rounded-2xl border border-[#8B6845]/40 bg-gradient-to-br from-[#38232F] via-[#241A23] to-[#171319] p-10 sm:p-16 text-center">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-40 bg-[#D6B36A]/10 blur-[90px]" />
-
-          <div className="relative">
-            <div className="w-14 h-14 mx-auto rounded-full bg-[#D6B36A]/10 border border-[#D6B36A]/30 flex items-center justify-center text-[#D6B36A] mb-7">
-              <ShieldCheck size={28} />
-            </div>
-
-            <SectionLabel>THE NEXT STEP</SectionLabel>
-
-            <h2 className="text-4xl sm:text-5xl text-[#F4EBDD] font-semibold">
-              Build A More Secure
-              <br />
-              <span className="text-[#D6B36A]">Digital Future.</span>
-            </h2>
-
-            <p className="max-w-xl mx-auto text-[#A99BA2] mt-6 leading-8">
-              Explore cybersecurity concepts, develop your knowledge
-              and become more aware of the digital world.
-            </p>
-
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-3 mt-9 bg-[#D6B36A] text-[#141015] px-8 py-4 rounded-sm font-semibold hover:bg-[#F0D99F] transition"
-            >
-              Get In Touch
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-export default function AboutPage() {
-  return (
-    <main
-      className="relative min-h-screen overflow-hidden bg-[#141015] text-[#F4EBDD]"
-      style={{ fontFamily: "Inter, sans-serif" }}
+    <section
+      id="our-capabilities"
+      className="bg-[#031225] px-5 py-24 sm:px-8 lg:px-14"
     >
-      <ParticleBackground />
+      <div className="mx-auto max-w-[1250px]">
+        <SectionHeading
+          eyebrow="What We Explore"
+          title="At the Intersection of AI and Security"
+          description="We bring attention to the technologies shaping tomorrow and the knowledge needed to understand them."
+        />
 
-      <div className="relative z-10">
-        <AboutHero />
-        <MissionVision />
-        <ValuesSection />
-        <ApproachSection />
-        <CapabilitiesSection />
-        <AboutCTA />
+        <div className="grid gap-7 lg:grid-cols-[1.05fr_0.95fr]">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="relative min-h-[400px] overflow-hidden rounded-[25px] border border-white/10"
+          >
+            <img
+              src={images.technology}
+              alt="Technology and digital innovation"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
 
-        <footer className="border-t border-[#49343F] px-6 lg:px-20 py-8">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="text-[#D6B36A]" size={23} />
-              <span className="font-semibold tracking-widest text-sm">
-                NOIR <span className="text-[#D6B36A]">SECURITY LAB</span>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#031225] via-[#031225]/45 to-transparent" />
+
+            <div className="absolute bottom-8 left-7 right-7 sm:left-9 sm:right-9">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#56CEFF]">
+                Technology in Focus
               </span>
+              <h3 className="mt-3 max-w-md text-3xl font-bold text-white sm:text-4xl">
+                Understanding what powers the future.
+              </h3>
+              <p className="mt-4 max-w-lg text-sm leading-7 text-slate-300">
+                From intelligent systems to digital infrastructure, we focus
+                on the ideas transforming modern technology.
+              </p>
             </div>
+          </motion.div>
 
-            <p className="text-xs text-[#A99BA2] text-center">
-              © {new Date().getFullYear()} NOIR Security Lab. All rights reserved.
-            </p>
+          <div className="space-y-5">
+            {capabilities.map((item, index) => (
+              <motion.div
+                key={item.title}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="flex gap-5 rounded-2xl border border-white/[0.08] bg-[#0B2A46]/60 p-6 transition hover:border-[#56CEFF]/40"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#56CEFF]/10 text-[#56CEFF]">
+                  <item.icon size={23} />
+                </div>
 
-            <span className="text-xs text-[#D6B36A] tracking-widest">
-              THINK SECURE. STAY AWARE.
-            </span>
+                <div>
+                  <h3 className="text-lg font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-7 text-slate-400">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </footer>
+        </div>
       </div>
+    </section>
+  );
+};
+
+const AboutCTA = () => {
+  return (
+    <section className="bg-[#061A30] px-5 py-24 sm:px-8 lg:px-14">
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="relative mx-auto max-w-[1250px] overflow-hidden rounded-[28px] border border-[#56CEFF]/25 bg-[#0B2A46] px-7 py-16 text-center sm:px-12 lg:py-20"
+      >
+        <div className="absolute -left-20 -top-28 h-72 w-72 rounded-full bg-[#56CEFF]/10 blur-[90px]" />
+        <div className="absolute -bottom-28 -right-20 h-72 w-72 rounded-full bg-[#0878B5]/20 blur-[90px]" />
+
+        <div className="relative">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#56CEFF]/30 bg-[#56CEFF]/10 text-[#56CEFF]">
+            <Fingerprint size={27} />
+          </div>
+
+          <p className="mt-7 text-xs font-bold uppercase tracking-[0.25em] text-[#56CEFF]">
+            The Future Is Intelligent
+          </p>
+
+          <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            Let's Explore the Future of Technology Together.
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+            Discover new perspectives on artificial intelligence,
+            cybersecurity, and the digital world.
+          </p>
+
+          <a
+            href="/tools"
+            className="mt-9 inline-flex items-center gap-3 rounded-xl bg-[#56CEFF] px-7 py-4 text-sm font-bold text-[#031225] transition hover:bg-white"
+          >
+            Explore Our Tools
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+const AboutPage = () => {
+  return (
+    <main className="min-h-screen overflow-hidden bg-[#031225] font-sans">
+      <AboutHero />
+      <MissionVision />
+      <ValuesSection />
+      <ApproachSection />
+      <CapabilitiesSection />
+      <AboutCTA />
     </main>
   );
-}
+};
+
+export default AboutPage;
